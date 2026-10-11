@@ -1,31 +1,10 @@
 #!/usr/bin/env sh
-#
 
-# Full network name
-#LABEL="$(networksetup -listallhardwareports | awk '/Wi-Fi/{getline; print $2}' | xargs networksetup -getairportnetwork | sed "s/Current Wi-Fi Network: //")"
+# Shows the current Wi-Fi network name, truncated to keep the bar compact:
+# if the first word is longer than 10 characters, print its first 7 characters
+# followed by "..."; otherwise print the first word, plus the first 2 characters
+# of a second word if there is one.
 
-# If first word is longer than 10 characters, print first 7 characters
-# If first word is shorter than 10 characters, print first word and first 2 characters of second word if any
-# LABEL="$(networksetup -listallhardwareports | awk '/Wi-Fi/{getline; print $2}' | xargs networksetup -getairportnetwork | sed "s/Current Wi-Fi Network: //" | 
-#   awk '{ 
-#     if ($0 ~ /You are not associated with an AirPort network/) {
-#       print "N/A";
-#       exit;
-#     }
-#     else if (length($1) > 10) { 
-#       label=substr($1, 1, 7); 
-#       gsub(/ $/, "", label); 
-#       print label "..."; 
-#     } 
-#     else {
-#       print $1; 
-#       if (NF > 1) { 
-#         print(" ");
-#         printf substr($2, 1, 2) "..."; 
-#       } 
-#     } 
-#   }')"
-#
 # Get Wi-Fi network information
 WI_FI_INFO=$(networksetup -listallhardwareports | awk '/Wi-Fi/{getline; print $2}')
 
