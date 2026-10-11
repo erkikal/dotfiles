@@ -116,11 +116,11 @@
           format = "via [$symbol$state( \($name\))]($style) ";
         };
 
-        # ZMX session identifier
-        env_var.ZMX_SESSION = {
+        # Herdr session identifier
+        env_var.HERDR_SESSION = {
           symbol = " ";
           format = "[$symbol$env_value]($style) ";
-          description = "zmx session name";
+          description = "herdr session name";
           style = "bold magenta";
         };
       };

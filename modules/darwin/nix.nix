@@ -14,7 +14,6 @@
     fastfetch
     jankyborders
     lazysql
-    mkalias
     nh
     nvd
     sops

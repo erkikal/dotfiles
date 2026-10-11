@@ -86,7 +86,6 @@
 
       # easier to read disk
       df = "df -h"; # human-readable sizes
-      free = "free -m"; # show sizes in MB
 
       # Improve common commands
       mkdir = "mkdir -p";

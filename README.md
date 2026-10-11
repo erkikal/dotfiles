@@ -6,8 +6,8 @@ and [home-manager](https://github.com/nix-community/home-manager). One host:
 
 Almost everything is declared in Nix. Neovim comes from
 [nixvim](https://github.com/nix-community/nixvim), GUI apps and a few CLI tools
-from Homebrew (declared, not installed by hand), and secrets from
-[sops-nix](https://github.com/Mic92/sops-nix).
+from Homebrew (declared, not installed by hand), and secrets decrypted in-shell
+with [sops](https://github.com/getsops/sops).
 
 ## Prerequisites
 
@@ -52,7 +52,6 @@ switch (both `nh darwin switch`), `ndiff` to see what changed.
 | `modules/home/neovim/` | The nixvim config, split by concern |
 | `secrets/` | sops-encrypted secrets |
 | `kanata/`, `sketchybar/` | The only raw configs left — no home-manager module covers them, so `modules/home/dotfile-links.nix` links them into `~/.config` |
-| `zsh/` | The `git` and `kubectl` completion plugins, sourced by `modules/home/zsh.nix` |
 
 Everything else an app needs is generated from its module, so
 `~/.config/<app>` is a symlink into the Nix store. Edit the module, not the
