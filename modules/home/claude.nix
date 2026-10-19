@@ -22,11 +22,8 @@
         ANTHROPIC_DEFAULT_HAIKU_MODEL = "claude-haiku-4-5";
         ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-5-5";
       };
-      # effortLevel is a single global scalar — Claude Code has no per-model
-      # effort mapping, and Haiku ignores effort entirely, so this only applies
-      # to Sonnet and Opus. Override per session with /effort.
-      effortLevel = "medium";
-      model = "haiku";
+      effortLevel = "high";
+      model = "sonnet";
       statusline.enable = true;
 
       # Registers herdr's Claude integration, which reports native session
