@@ -24,6 +24,7 @@
       };
       effortLevel = "high";
       model = "sonnet";
+      advisorModel = "opus";
       statusline.enable = true;
 
       # Registers herdr's Claude integration, which reports native session

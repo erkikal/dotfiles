@@ -22,7 +22,7 @@
 
         format = "$os$username$hostname$kubernetes$directory$git_branch$git_status$line_break$character";
 
-        right_format = "$python $terraform $aws $env_var $time";
+        right_format = "$python $terraform $aws $time";
 
         # Modern symbol styling
         character = {
@@ -50,24 +50,25 @@
         username = {
           style_user = "white bold";
           style_root = "black bold";
-          format = "[$user]($style)";
+          format = "[$user]($style) ";
           disabled = false;
           show_always = true;
         };
 
         hostname = {
           ssh_only = true;
-          format = "@[$hostname](bold yellow)";
+          format = "@[$hostname](bold yellow) ";
           disabled = false;
         };
 
         kubernetes = {
-          format = "[󱃾 $context($namespace)](bold purple) ";
+          format = "[󱃾 $context]($style)(\\[[$namespace]($style)\\]) ";
+          style = "bold purple";
           disabled = false;
         };
 
         aws = {
-          format = "[$symbol($profile)($duration)]($style) ";
+          format = "[$symbol($profile)($duration)]($style)";
           disabled = false;
           style = "bold green";
         };
@@ -83,14 +84,14 @@
           home_symbol = "󰋜 ~";
           read_only_style = "197";
           read_only = "  ";
-          format = " at [$path]($style)[$read_only]($read_only_style) ";
+          format = "at [$path]($style)[$read_only]($read_only_style) ";
         };
 
         # Git configuration
         git_branch = {
           symbol = " ";
           # truncation_length = 20;
-          format = "[$symbol$branch]($style)";
+          format = "[$symbol$branch]($style) ";
           truncation_symbol = "…/";
           style = "bold green";
         };
@@ -114,14 +115,6 @@
         nix_shell = {
           symbol = "❄️ ";
           format = "via [$symbol$state( \($name\))]($style) ";
-        };
-
-        # Herdr session identifier
-        env_var.HERDR_SESSION = {
-          symbol = " ";
-          format = "[$symbol$env_value]($style) ";
-          description = "herdr session name";
-          style = "bold magenta";
         };
       };
   };
