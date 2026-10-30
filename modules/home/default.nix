@@ -22,5 +22,6 @@
     ./ghostty.nix
     ./claude.nix
     ./herdr.nix
+    ./tuicr.nix
   ];
 }
