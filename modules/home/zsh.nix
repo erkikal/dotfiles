@@ -191,7 +191,7 @@
           nmap -sn "$target" 2>&1 | tee >(
             {
               echo "| Hostname | IP Address |"
-              echo "|----------|------------|"
+              echo "| -------- | ---------- |"
               grep "Nmap scan report for" | awk '{
                 if (match($0, /\(([0-9.]+)\)/)) {
                   ip = substr($0, RSTART+1, RLENGTH-2)
