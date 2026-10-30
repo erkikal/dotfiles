@@ -50,6 +50,16 @@
       ];
     };
 
+    # Rex community MCP: Rex docs, changelog and Beta Discord discussions. Behind
+    # Discord OAuth, so authenticate once with `/mcp` inside Claude Code. Named
+    # "superlogical" rather than "rex" per upstream, to avoid clashing with Rex
+    # skills, instructions and the CLI.
+    # https://www.superlogical.com/rex/docs/beta/community-mcp
+    mcpServers.superlogical = {
+      type = "http";
+      url = "https://www.superlogical.com/rex/community-mcp";
+    };
+
     # Herdr's own skill, which teaches Claude to drive the `herdr` CLI from
     # inside a pane (split panes, start/prompt other agents, read output).
     # nixpkgs' herdr package installs upstream's skills/ tree under
