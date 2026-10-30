@@ -6,7 +6,6 @@
       "amethyst"
       "betterdisplay"
       "font-terminess-ttf-nerd-font"
-      "ghostty"
       "keepassxc"
       "linearmouse"
 

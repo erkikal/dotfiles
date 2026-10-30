@@ -21,6 +21,10 @@
         ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-5-5";
         ANTHROPIC_DEFAULT_HAIKU_MODEL = "claude-haiku-5-5";
         ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-5-5";
+        # nixpkgs wraps claude with --set-default CLAUDE_CODE_CERT_STORE system,
+        # dropping the bundled Mozilla CAs; the gateway's public DigiCert chain
+        # then fails with UNABLE_TO_GET_ISSUER_CERT_LOCALLY. Restore upstream's default.
+        CLAUDE_CODE_CERT_STORE = "bundled,system";
       };
       effortLevel = "high";
       model = "sonnet";

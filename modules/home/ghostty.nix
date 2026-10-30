@@ -1,13 +1,13 @@
 # Ghostty terminal — config managed by home-manager.
 #
-# ghostty is not packaged for darwin in nixpkgs (Linux-only), so the binary
-# comes from the Homebrew cask (see modules/darwin/homebrew.nix) and we set
-# package = null. home-manager only renders $XDG_CONFIG_HOME/ghostty/config.
+# Nix cannot build ghostty from source on macOS (no Swift 6 / xcodebuild
+# support in nixpkgs), so we install ghostty-bin, which repackages the official
+# signed and notarized .dmg. Plain `ghostty` is the Linux/GTK build.
 # Settings mirror the former ./ghostty/config, which is now superseded by this.
-{...}: {
+{pkgs, ...}: {
   programs.ghostty = {
     enable = true;
-    package = null;
+    package = pkgs.ghostty-bin;
     enableZshIntegration = true;
 
     settings = {
