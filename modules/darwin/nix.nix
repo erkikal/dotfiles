@@ -23,6 +23,12 @@
     zoxide
   ];
 
+  environment.interactiveShellInit = ''
+    if [ -n "$REX_BIN_DIR" ]; then
+      export PATH="$REX_BIN_DIR:$PATH"
+    fi
+  '';
+
   fonts.packages = [
     pkgs.nerd-fonts.terminess-ttf
   ];
