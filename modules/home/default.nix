@@ -23,5 +23,6 @@
     ./claude.nix
     ./herdr.nix
     ./tuicr.nix
+    ./rex
   ];
 }

@@ -195,6 +195,22 @@
         "type": "github"
       }
     },
+    "rex-restore-claude": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794122262,
+        "narHash": "sha256-XG7QcuqS1Mnufv71KL4flwhCuCXgVe/RxgPGvJbtmkw=",
+        "owner": "marfillaster",
+        "repo": "rex-restore-claude",
+        "rev": "14b1e3918163e93d45cb52f21bb5d6b43e9b7faf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "marfillaster",
+        "repo": "rex-restore-claude",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
@@ -202,6 +218,7 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
+        "rex-restore-claude": "rex-restore-claude",
         "sofka": "sofka",
         "tuicr": "tuicr"
       }
