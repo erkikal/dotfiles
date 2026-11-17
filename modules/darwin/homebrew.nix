@@ -45,6 +45,7 @@
       "fzf"
       "git-fixup"
       "git-interactive-rebase-tool"
+      "glab"
       "glib-networking"
       "gstreamer"
       "helm"
