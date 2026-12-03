@@ -24,5 +24,6 @@
     ./herdr.nix
     ./tuicr.nix
     ./rex
+    ./ria-mcp.nix
   ];
 }
