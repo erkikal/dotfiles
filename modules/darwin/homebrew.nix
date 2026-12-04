@@ -67,7 +67,7 @@
       "stern"
       "task"
       "taskwarrior-tui"
-      "tldr"
+      "tlrc"
       "unar"
       "vault"
       "wget"
