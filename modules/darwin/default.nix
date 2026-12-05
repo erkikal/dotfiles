@@ -3,6 +3,7 @@
   imports = [
     ./nix.nix
     ./homebrew.nix
+    ./kanata.nix
     ./system-defaults.nix
   ];
 }
