@@ -53,7 +53,7 @@ do
                               background.color=0xff3C3E4F \
                               background.drawing=on \
                               label.drawing=off \
-                              click_script="yabai -m space --focus $sid"
+                              click_script="~/.config/sketchybar/plugins/space_focus.sh $sid"
 done
 
 sketchybar --add item space_separator left \
@@ -80,22 +80,9 @@ sketchybar --default label.padding_left=6 \
                      background.padding_left=4 \
                      background.corner_radius=5
 
-sketchybar --add item spot_logo center \
-           --set spot_logo icon= \
-                           label.drawing=off \
-                           icon.color=0xff121219 \
-                           background.color=0xffEDC4E5
-
-
-sketchybar --add item spot q \
-           --set spot update_freq=1 \
-                      label.max_chars=22 \
-                      icon.drawing=off \
-                      scroll_texts=on \
-                      updates=on \
-                      script="~/.config/sketchybar/plugins/spotifyIndicator.sh" \
-                      background.color=0xff3C3E4F \
-                      background.padding_left=0
+# The Spotify indicator (plugins/spotifyIndicator.sh) is not wired up: Spotify
+# is not installed here, and the item polled osascript every second to ask an
+# absent app about its player state. The plugin is kept for if Spotify returns.
 
 ############## RIGHT ITEMS ##############
 sketchybar --add item time right \
@@ -162,6 +149,19 @@ sketchybar --add item pressure_logo right \
                      icon.color=0xff121219\
                      label.drawing=off \
                      background.color=0xff92B3F5
+
+sketchybar --add item temp right \
+           --set temp update_freq=15 \
+                     script="~/.config/sketchybar/plugins/temp.sh" \
+                     icon.drawing=off \
+                     background.color=0xff3C3E4F \
+                     background.padding_left=0
+
+sketchybar --add item temp_logo right \
+           --set temp_logo icon=\
+                     icon.color=0xff121219\
+                     label.drawing=off \
+                     background.color=0xffEDC4E5
 
 sketchybar --subscribe net wifi_change wired_change
 

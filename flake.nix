@@ -16,6 +16,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
+    tuicr = {
+      url = "github:agavra/tuicr";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Claude plugin + zsh snippet + Rex action; consumed as plain files (no flake).
+    rex-restore-claude = {
+      url = "github:marfillaster/rex-restore-claude";
+      flake = false;
+    };
     # Upstream pins nixos-26.05 to keep x86_64-darwin support, which this
     # aarch64-only host does not need; following nixpkgs builds sofka against
     # the same unstable set as everything else and avoids a second nixpkgs.
@@ -36,6 +45,8 @@
     nixvim,
     nix-homebrew,
     sofka,
+    tuicr,
+    rex-restore-claude,
   }: {
     # Build darwin flake using:
     # $ darwin-rebuild build --flake .#erkik-mac-2

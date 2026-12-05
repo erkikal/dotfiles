@@ -1,5 +1,5 @@
 # Zsh: options, init, aliases and custom functions.
-{...}: {
+{lib, ...}: {
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -10,32 +10,39 @@
       size = 10000;
     };
 
-    initContent = ''
-      if [ -e "/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh" ]; then
-        . "/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh"
-      fi
+    initContent = lib.mkMerge [
+      ''
+        if [ -e "/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh" ]; then
+          . "/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh"
+        fi
 
-      [[ -f $(brew --prefix switch)/switch.sh ]]; INSTALLATION_PATH=$(brew --prefix switch) && source $INSTALLATION_PATH/switch.sh
+        [[ -f $(brew --prefix switch)/switch.sh ]]; INSTALLATION_PATH=$(brew --prefix switch) && source $INSTALLATION_PATH/switch.sh
 
-      fastfetch -c examples/8
+        # keybinding
+        bindkey "^[[1;5D" backward-word
+        bindkey "^[[1;5C" forward-word
+        # bindkey "^[[A" history-search-backward
+        # bindkey "^[[B" history-search-forward
+        bindkey "^A" beginning-of-line
+        bindkey "^E" end-of-line
+        bindkey "^[[3~" delete-char
+        bindkey "^W" backward-kill-word
+        bindkey " " magic-space
 
-      # keybinding
-      bindkey "^[[1;5D" backward-word
-      bindkey "^[[1;5C" forward-word
-      # bindkey "^[[A" history-search-backward
-      # bindkey "^[[B" history-search-forward
-      bindkey "^A" beginning-of-line
-      bindkey "^E" end-of-line
-      bindkey "^[[3~" delete-char
-      bindkey "^W" backward-kill-word
-      bindkey " " magic-space
+        # Set suffix aliases
+        alias -s -- txt=nvim
+        alias -s -- nix=nvim
+        alias -s -- yml=nvim
+        alias -s -- yaml=nvim
+      ''
 
-      # Set suffix aliases
-      alias -s -- txt=nvim
-      alias -s -- nix=nvim
-      alias -s -- yml=nvim
-      alias -s -- yaml=nvim
-    '';
+      # After atuin's init, which exec's into its PTY proxy: the outer shell is
+      # replaced there and the proxied shell re-reads this file, so running
+      # fastfetch earlier prints it twice.
+      (lib.mkAfter ''
+        fastfetch -c examples/8
+      '')
+    ];
 
     shellAliases = {
       reload = "source ~/.zshrc";
@@ -86,7 +93,6 @@
 
       # easier to read disk
       df = "df -h"; # human-readable sizes
-      free = "free -m"; # show sizes in MB
 
       # Improve common commands
       mkdir = "mkdir -p";
@@ -192,7 +198,7 @@
           nmap -sn "$target" 2>&1 | tee >(
             {
               echo "| Hostname | IP Address |"
-              echo "|----------|------------|"
+              echo "| -------- | ---------- |"
               grep "Nmap scan report for" | awk '{
                 if (match($0, /\(([0-9.]+)\)/)) {
                   ip = substr($0, RSTART+1, RLENGTH-2)

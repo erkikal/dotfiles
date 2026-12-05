@@ -6,7 +6,6 @@
       "amethyst"
       "betterdisplay"
       "font-terminess-ttf-nerd-font"
-      "ghostty"
       "keepassxc"
       "linearmouse"
 
@@ -46,6 +45,7 @@
       "fzf"
       "git-fixup"
       "git-interactive-rebase-tool"
+      "glab"
       "glib-networking"
       "gstreamer"
       "helm"
@@ -67,13 +67,18 @@
       "stern"
       "task"
       "taskwarrior-tui"
-      "tldr"
+      "tlrc"
       "unar"
       "vault"
       "wget"
       "xh"
       "danielfoehrkn/switch/switch"
-      "felixkratz/formulae/borders"
+      # JankyBorders is deliberately absent: it comes from nixpkgs instead, via
+      # services.jankyborders in modules/home/jankyborders.nix, which also
+      # generates ~/.config/borders/bordersrc. Declaring the brew too meant two
+      # launch agents for one program — Homebrew's won the startup race and the
+      # Nix one failed on every retry with "A borders instance is already
+      # running", while still supplying the config the brew's daemon read.
       "felixkratz/formulae/sketchybar"
       "hashicorp/tap/terraform"
       "hashicorp/tap/terraform-ls"

@@ -1,19 +1,13 @@
-# Base home-manager settings: identity, packages, environment, nh.
+# Base home-manager settings: identity, environment, nh.
 {
   config,
   lib,
-  pkgs,
   ...
 }: {
   home = {
     username = "erkik";
     homeDirectory = "/Users/erkik";
     stateVersion = "25.05"; # Please read the comment before changing.
-
-    # Makes sense for user specific applications that shouldn't be available system-wide
-    packages = with pkgs; [
-      atuin
-    ];
 
     sessionVariables = {
       AWS_DEFAULT_REGION = "eu-north-1";
