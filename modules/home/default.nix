@@ -4,6 +4,7 @@
     ./catppuccin.nix
     ./core.nix
     ./dotfile-links.nix
+    ./mission-control-spaces.nix
     ./zsh.nix
     ./zsh-plugins.nix
     ./git.nix
