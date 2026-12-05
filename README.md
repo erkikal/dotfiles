@@ -52,8 +52,89 @@ what changed.
 | `modules/home/` | Home-manager modules, one per app or feature; a directory where a module ships files of its own (`rex/`, `neovim/`) |
 | `modules/home/neovim/` | The nixvim config, split by concern |
 | `secrets/` | sops-encrypted secrets, one file per purpose; any `secrets/*.yaml` is covered by `.sops.yaml` |
-| `kanata/`, `sketchybar/` | The only raw configs left — no home-manager module covers them, so `modules/home/dotfile-links.nix` links them into `~/.config` |
+| `kanata/`, `sketchybar/` | The only raw configs left — no home-manager module covers them, so `modules/home/dotfile-links.nix` links them into `~/.config`. Their launchd services are declared in `modules/darwin/kanata.nix` and `sketchybar.nix` |
 
 Everything else an app needs is generated from its module, so
 `~/.config/<app>` is a symlink into the Nix store. Edit the module, not the
 generated file.
+
+## Fresh machine
+
+The first `switch` (see Usage) installs the Homebrew formulae and casks, links
+the configs and loads the launchd services for kanata and sketchybar. A few
+things cannot be declared, because macOS wants a person to approve them. Do
+these once, in order. `<name>` is the hostname used with `--flake .#<name>`.
+
+### 1. Install the Karabiner driver
+
+kanata needs `Karabiner-DriverKit-VirtualHIDDevice` for its virtual keyboard. It
+is a signed `.pkg` with a system extension, so Nix cannot install it. The
+version below is the one this config was last verified with.
+
+```bash
+curl -L -o /tmp/karabiner-driver.pkg \
+  https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/download/v6.5.0/Karabiner-DriverKit-VirtualHIDDevice-6.5.0.pkg
+sudo installer -pkg /tmp/karabiner-driver.pkg -target /
+open "x-apple.systempreferences:com.apple.LoginItems-Settings.extension"
+```
+
+In that pane, under **Driver Extensions**, allow the Karabiner driver. Then:
+
+```bash
+systemextensionsctl list | grep -i karabiner     # wants: [activated enabled]
+```
+
+The `com.example.karabiner-vhidmanager` daemon calls `activate` at boot, so
+this approval only has to happen once.
+
+### 2. Grant the privacy permissions
+
+macOS stores these per binary, outside the config. Each command opens the right
+pane; use **+** and press Cmd+Shift+G to paste a path.
+
+| Pane | Add | Why |
+|---|---|---|
+| Input Monitoring | `/opt/homebrew/bin/kanata` | remapping keys |
+| Accessibility | the sketchybar binary | clicking a space indicator sends Cmd+N |
+| Automation | allow sketchybar to control Spotify (prompted on first use) | the now-playing item |
+
+```bash
+open "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent"
+open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
+open "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation"
+readlink -f "$(command -v sketchybar)"     # path to add under Accessibility
+```
+
+sketchybar comes from nixpkgs, so its path changes with every version bump.
+After an update that moves it, remove the old entry and add the new one.
+
+### 3. Create the desktops
+
+The Cmd+1 to Cmd+7 "Switch to Desktop" shortcuts are enabled by the config
+(`modules/home/mission-control-spaces.nix`), but the desktops themselves must
+exist. In Mission Control, add Desktops until there are seven.
+
+### 4. Restart the services and check
+
+```bash
+sudo launchctl kickstart -k system/com.example.kanata
+launchctl kickstart -k "gui/$(id -u)/org.nixos.sketchybar"
+
+sudo launchctl print system/com.example.kanata | grep -E "state|pid"
+tail -n 20 /Library/Logs/Kanata/kanata.err.log
+pgrep -l sketchybar
+```
+
+kanata only grabs the keyboards named under `macos-dev-names-include` in
+`kanata/kanata.kbd`. On another machine, list the names with
+`sudo kanata --list` and edit that block.
+
+### What stays manual, and why
+
+| Step | Why it is not in Nix |
+|---|---|
+| Karabiner driver install and approval | signed `.pkg` plus a system extension that needs a human click |
+| Privacy permissions | macOS stores them in a SIP-protected database |
+| Creating the desktops | no supported way to script Mission Control |
+| `macos-temp-tool` (sketchybar plugin) | a committed arm64 binary, so Apple Silicon only |
+
