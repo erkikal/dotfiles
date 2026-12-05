@@ -4,6 +4,7 @@
     ./nix.nix
     ./homebrew.nix
     ./kanata.nix
+    ./sketchybar.nix
     ./system-defaults.nix
   ];
 }

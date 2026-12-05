@@ -79,17 +79,13 @@
       # launch agents for one program — Homebrew's won the startup race and the
       # Nix one failed on every retry with "A borders instance is already
       # running", while still supplying the config the brew's daemon read.
-      "felixkratz/formulae/sketchybar"
+      # sketchybar followed it for the same reason: see darwin/sketchybar.nix.
       "hashicorp/tap/terraform"
       "hashicorp/tap/terraform-ls"
     ];
     taps = [
       {
         name = "danielfoehrkn/switch";
-        trusted = true;
-      }
-      {
-        name = "felixkratz/formulae";
         trusted = true;
       }
       {
