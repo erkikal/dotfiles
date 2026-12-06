@@ -1,8 +1,9 @@
 # dotfiles
 
 My macOS configuration, built with [nix-darwin](https://github.com/nix-darwin/nix-darwin)
-and [home-manager](https://github.com/nix-community/home-manager). One host:
-`erkik-mac-2`.
+and [home-manager](https://github.com/nix-community/home-manager). Two hosts:
+`erkik-mac-2` (the full setup, with Amethyst) and an MVP host with a subset of it
+and AeroSpace instead of Amethyst (see [MVP host](#mvp-host)).
 
 Almost everything is declared in Nix. Neovim comes from
 [nixvim](https://github.com/nix-community/nixvim), GUI apps and many CLI tools
@@ -42,16 +43,45 @@ or use the aliases the config itself defines: `nos` to dry-run and `nosa` to
 switch (both `nh darwin switch`, which handles `sudo` itself), `ndiff` to see
 what changed.
 
+## MVP host
+
+A cherry-picked second host: zsh (with starship, atuin, zoxide, carapace, bat,
+yazi, fastfetch, git), neovim, jankyborders, sketchybar, kanata, and
+[AeroSpace](https://github.com/nikitabobko/AeroSpace) in place of Amethyst. No
+Claude, Rex, Ghostty or secrets, and only a few Homebrew casks (see
+`modules/darwin/homebrew-mvp.nix`).
+
+The host is `Oppuss-MacBook-Air`, user `oppus`, set in the `mvp` block at the top
+of `flake.nix`. `hostName` must equal `scutil --get LocalHostName` on that
+machine, and `system` (`aarch64-darwin` for Apple Silicon, `uname -m` says
+`arm64`) should be checked there. `hosts/mvp/` is named after the role, not the
+machine. Then:
+
+```bash
+sudo nix run nix-darwin#darwin-rebuild -- switch --flake .#Oppuss-MacBook-Air
+```
+
+By hand afterwards: grant AeroSpace Accessibility access (System Settings >
+Privacy & Security); follow steps 1, 2 and 4 of [Fresh machine](#fresh-machine)
+for kanata (the Karabiner driver and Input Monitoring) and skip step 3, since
+AeroSpace has its own workspaces instead of Mission Control desktops. The
+keyboard names in `kanata/kanata.kbd` are `erkik-mac-2`'s, so adjust them. The
+Homebrew `cleanup` is `none` here, so nothing already installed is removed.
+AeroSpace bindings follow the Amethyst ones (`modules/home/aerospace.nix`, with
+every gap in parity marked `PARITY:`); `cmd-1`..`cmd-0` focus workspaces 1-10 and
+`ctrl-alt-shift-1`..`0` move a window there.
+
 ## Layout
 
 | Path | What |
 |---|---|
-| `flake.nix` | Inputs and the `erkik-mac-2` darwin configuration |
-| `hosts/erkik-mac-2/` | Composition root — wires the modules, sets host identity |
+| `flake.nix` | Inputs, the `erkik-mac-2` configuration and the MVP host (with its placeholders) |
+| `hosts/erkik-mac-2/`, `hosts/mvp/` | Composition roots — wire the modules, set host identity |
 | `modules/darwin/` | System level: nix settings, Homebrew, macOS defaults, fonts |
 | `modules/home/` | Home-manager modules, one per app or feature; a directory where a module ships files of its own (`rex/`, `neovim/`) |
 | `modules/home/neovim/` | The nixvim config, split by concern |
 | `secrets/` | sops-encrypted secrets, one file per purpose; any `secrets/*.yaml` is covered by `.sops.yaml` |
+| `sketchybar-aerospace/` | The MVP host's sketchybar rc and workspace plugin (it clicks `aerospace workspace N`); the rest comes from `sketchybar/` |
 | `kanata/`, `sketchybar/` | The only raw configs left — no home-manager module covers them, so `modules/home/dotfile-links.nix` links them into `~/.config`. Their launchd services are declared in `modules/darwin/kanata.nix` and `sketchybar.nix` |
 
 Everything else an app needs is generated from its module, so
