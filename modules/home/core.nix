@@ -1,14 +1,11 @@
-# Base home-manager settings: identity, environment, nh.
+# Base home-manager settings: environment, nh.
+# Identity (username, homeDirectory, stateVersion) is set per host, in hosts/*.
 {
   config,
   lib,
   ...
 }: {
   home = {
-    username = "erkik";
-    homeDirectory = "/Users/erkik";
-    stateVersion = "25.05"; # Please read the comment before changing.
-
     sessionVariables = {
       AWS_DEFAULT_REGION = "eu-north-1";
       XDG_CONFIG_HOME = "$HOME/.config";

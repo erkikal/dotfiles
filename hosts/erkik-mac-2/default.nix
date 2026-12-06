@@ -1,7 +1,11 @@
 # Host: erkik-mac-2
 # Composition root — wires the darwin modules, home-manager and nix-homebrew,
 # and sets host-specific identity (platform, primary user, state version).
-{inputs, ...}: {
+{
+  inputs,
+  lib,
+  ...
+}: {
   imports = [
     ../../modules/darwin
     inputs.home-manager.darwinModules.home-manager
@@ -20,7 +24,20 @@
     useUserPackages = true;
     backupFileExtension = "backup";
     extraSpecialArgs = {inherit inputs;};
-    users.erkik = import ../../modules/home;
+    # Identity lives here rather than in modules/home/core.nix, so another host
+    # can reuse the modules. It is a separate definition from the module import
+    # (mkMerge, not a wrapper module) so the module order, and with it the
+    # generated closure, stays exactly what it was.
+    users.erkik = lib.mkMerge [
+      (import ../../modules/home)
+      {
+        home = {
+          username = "erkik";
+          homeDirectory = "/Users/erkik";
+          stateVersion = "25.05"; # Please read the comment in home-manager before changing.
+        };
+      }
+    ];
     sharedModules = [
       inputs.sofka.homeManagerModules.sofka
     ];
